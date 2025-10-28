@@ -33,7 +33,8 @@ export const PRODUCT_DATA: ProductData = {
   //   bonuses: [
   //     { requiredQuantity: 1, bonusProduct: ProductName.BasicCheck, bonusQuantity: 1 },
   //     { requiredQuantity: 1, bonusProduct: ProductName.AdvancedCheck, bonusQuantity: 1 },
+  //     { requiredQuantity: 1, bonusProduct: ProductName.StatusPage, bonusQuantity: 1 },
   //   ],
-  //   bonusText: 'For every 1 you get 1 Basic Check & 1 Advanced Check free',
+  //   bonusText: 'Every 1 Security Check gives 1 of each other product',
   // },
 };

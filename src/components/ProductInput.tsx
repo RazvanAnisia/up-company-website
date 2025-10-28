@@ -37,10 +37,12 @@ const ProductInput = ({ label, product, value, onChange }: ProductInputProps) =>
 
   return (
     <div className="grid grid-cols-7  p-1 gap-1  items-center">
-      <label className="col-span-1" htmlFor={`${label}-input`}>
+      <div>
         <span className="font-bold">${price} </span>
-        {label}
-      </label>
+        <label className="col-span-1" htmlFor={`${label}-input`}>
+          {label}
+        </label>
+      </div>
       <input
         type="number"
         id={`${label}-input`}

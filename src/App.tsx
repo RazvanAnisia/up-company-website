@@ -6,7 +6,7 @@ import { type ProductQuantities } from './types';
 import { PRODUCT_DATA, ProductName } from './products';
 
 const App = () => {
-  const initialQuantity = createInitialQuantityObject();
+  const initialQuantity = createInitialQuantityObject(PRODUCT_DATA);
   const [quantity, setQuantity] = useState<ProductQuantities>(initialQuantity);
 
   const handleChange = (product: ProductName, value: number) => {

@@ -3,14 +3,11 @@ import type { ProductData, ProductQuantities } from '../types';
 
 // We are doing this so we can keep things dynamic based on registered products
 // Instead of manually creating the object with the corresponding keys
-export const createInitialQuantityObject = () =>
-  Object.values(ProductName).reduce((acc, product) => {
-    acc[product] = 0;
-    return acc;
-  }, {} as ProductQuantities);
+export const createInitialQuantityObject = (productData: ProductData) =>
+  Object.fromEntries(Object.keys(productData).map((key) => [key, 0])) as ProductQuantities;
 
 export const calculateBonuses = (counts: ProductQuantities, productData: ProductData) => {
-  const bonuses: ProductQuantities = createInitialQuantityObject();
+  const bonuses: ProductQuantities = createInitialQuantityObject(productData);
 
   Object.entries(productData).forEach(([productKey, productData]) => {
     const productName = productKey as ProductName;
@@ -32,8 +29,9 @@ export const calculateBonuses = (counts: ProductQuantities, productData: Product
 export const calculateTotals = (counts: ProductQuantities, productData: ProductData) => {
   const bonuses = calculateBonuses(counts, productData);
 
-  const total: ProductQuantities = Object.values(ProductName).reduce((acc, product) => {
-    acc[product] = (counts[product] || 0) + (bonuses[product] || 0);
+  const total: ProductQuantities = Object.keys(productData).reduce((acc, product) => {
+    const key = product as keyof ProductQuantities;
+    acc[key] = (counts[key] || 0) + (bonuses[key] || 0);
     return acc;
   }, {} as ProductQuantities);
 
