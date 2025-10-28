@@ -1,0 +1,19 @@
+# UP! Company app
+
+- This is a React.js + Typescript app, bootstrapped together with [Vite](https://vite.dev/guide)
+- Uses [Tailwind.css](https://tailwindcss.com/) for styling and [Vitest](https://vitest.dev/) + [React Testing library](https://testing-library.com/docs/react-testing-library/intro/) for testing.
+
+## Local setup
+
+- To get the project running locally, make sure to `npm install` first after pulling
+- Then run `npm run dev` to start the development server
+- There should be no errors, and the app should be available on http://localhost:5173/
+- Recommended editors: [VS Code](https://code.visualstudio.com/)
+
+## Unit tests
+
+- The project has some basic unit test that can be run locally with `npm run test` or `npm run test:watch`
+
+## Adding new Products
+
+- New products can be registered in src/products.ts
